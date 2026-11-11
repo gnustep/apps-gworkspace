@@ -283,8 +283,6 @@
 {
   NSRect frameRect = [self bounds];
   NSSize sz = [icon size];
-  int lblmargin = [fsnodeRep labelMargin];
-  BOOL hasinfo = ([[infolabel stringValue] length] > 0);
 
   if (nil != appIcon)
     {
