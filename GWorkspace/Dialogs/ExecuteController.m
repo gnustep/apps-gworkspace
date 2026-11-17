@@ -1,6 +1,6 @@
 /* ExecuteController.m
  *  
- * Copyright (C) 2003-2024 Free Software Foundation, Inc.
+ * Copyright (C) 2003-2026 Free Software Foundation, Inc.
  *
  * Authors: Enrico Sersale
  *          Riccardo Mottola
@@ -56,6 +56,14 @@
         }
       else
         {
+          NSDictionary *environment = [[NSProcessInfo processInfo] environment];
+          NSString *paths = [environment objectForKey: @"PATH"];
+
+          if (paths)
+            {
+              ASSIGN (pathsArr, [paths componentsSeparatedByString: @":"]);
+            }
+
           [okButt setTitle:NSLocalizedString(@"OK", @"")];
           [cancelButt setTitle:NSLocalizedString(@"Cancel", @"")];
         }
@@ -76,6 +84,10 @@
 
 - (NSString *)checkCommand:(NSString *)comm
 {
+  NSFileManager *fm;
+
+  fm = [NSFileManager defaultManager];
+
   if ([comm isAbsolutePath])
     {
       FSNode *node = [FSNode nodeWithPath: comm];
@@ -98,7 +110,6 @@
       // check if we suppose an application
       if ([comm hasSuffix:@".app"])
         {
-          NSLog(@"assume app name");
           return comm;
         }
       else

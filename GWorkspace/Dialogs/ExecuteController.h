@@ -1,6 +1,6 @@
 /* ExecuteController.h
  *  
- * Copyright (C) 2003-2024 Free Software Foundation, Inc.
+ * Copyright (C) 2003-2026 Free Software Foundation, Inc.
  *
  * Authors: Enrico Sersale
  *          Riccardo Mottola
@@ -47,7 +47,6 @@
   NSInteger result;
 
   NSArray *pathsArr;
-  NSFileManager *fm;
 }
 
 - (instancetype)initWithNibName:(NSString *)nibName NS_DESIGNATED_INITIALIZER;
