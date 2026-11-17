@@ -251,7 +251,6 @@ static NSString *nibName = @"Contents";
 {
   NSString *winName;
 
-  NSLog(@"Contents: showContentsAt %@", path);
   // No change in selection? leave current path
   if (currentPath && [currentPath isEqualToString:path])
     {
