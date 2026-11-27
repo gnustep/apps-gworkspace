@@ -177,7 +177,6 @@
     {
       if (resizer != nil)
         {
-          NSLog(@"ImageViewer - displayPath - readImage");
           [self _readImage];
         }
       else
@@ -211,7 +210,6 @@
       NSData *imgdata = [imginfo objectForKey:@"imgdata"];
       NSString *imgPath = [imginfo objectForKey: @"imgpath"];
 
-      NSLog(@"imageReady for: %@", imgPath);
       // since resizing is async, we check if we still need the generated image
       if (_pathToDisplay)
         { // resizing was in progress
@@ -232,14 +230,13 @@
 	}
       else if (editPath)
 	{ // image displayed completed
-	  NSLog(@"we have editPath %@", editPath);
 	  if ([editPath isEqualToString:imgPath] == YES)
 	    {
 	      NSLog(@"ImageViewer: trying to display existing image: %@", editPath);
 	    }
 	  else
 	    {
-	      NSLog(@"ImageViewer: image ready of non-current path");
+	      NSLog(@"ImageViewer: image ready for non-current path");
 	    }
 	  // we remove image data, but we say the image is OK
 	  // so current content is not changed
