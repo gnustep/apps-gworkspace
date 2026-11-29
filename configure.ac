@@ -1,4 +1,4 @@
-AC_INIT(gworkspace, 1.1.0)
+AC_INIT(gworkspace, 1.2.0)
 AC_PREREQ(2.71)
 
 if test -z "$GNUSTEP_MAKEFILES"; then
